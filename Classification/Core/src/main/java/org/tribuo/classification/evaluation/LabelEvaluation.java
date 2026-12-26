@@ -16,11 +16,11 @@
 
 package org.tribuo.classification.evaluation;
 
-import org.tribuo.classification.Label;
-import org.tribuo.evaluation.EvaluationRenderer;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import org.tribuo.classification.Label;
+import org.tribuo.evaluation.EvaluationRenderer;
 
 /**
  * Adds multi-class classification specific metrics to {@link ClassifierEvaluation}.
@@ -206,9 +206,8 @@ public interface LabelEvaluation extends ClassifierEvaluation<Label> {
         //
         // Compute the total number of instances first, so we can show proportions.
         for (Label label : labelOrder) {
-            //tn += occurrences.getOrDefault(label, 0);
-            tn += cm.tn(label);
-        }
+        tn += cm.support(label);
+}
         for (Label label : labelOrder) {
             if (cm.support(label) == 0) {
                 continue;

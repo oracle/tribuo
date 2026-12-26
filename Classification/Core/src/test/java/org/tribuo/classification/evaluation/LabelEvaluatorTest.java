@@ -16,25 +16,24 @@
 
 package org.tribuo.classification.evaluation;
 
-import org.tribuo.Dataset;
-import org.tribuo.Model;
-import org.tribuo.Prediction;
-import org.tribuo.classification.Label;
-import org.tribuo.classification.baseline.DummyClassifierTrainer;
-import org.tribuo.evaluation.EvaluationRenderer;
-import org.junit.jupiter.api.Test;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import static org.tribuo.classification.Utils.label;
-import static org.tribuo.classification.Utils.mkPrediction;
-import static org.tribuo.classification.evaluation.TestUtils.mkDataset;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+import org.tribuo.Dataset;
+import org.tribuo.Model;
+import org.tribuo.Prediction;
+import org.tribuo.classification.Label;
+import static org.tribuo.classification.Utils.label;
+import static org.tribuo.classification.Utils.mkPrediction;
+import org.tribuo.classification.baseline.DummyClassifierTrainer;
+import static org.tribuo.classification.evaluation.TestUtils.mkDataset;
+import org.tribuo.evaluation.EvaluationRenderer;
 
 public class LabelEvaluatorTest {
 
@@ -201,29 +200,30 @@ public class LabelEvaluatorTest {
         evaluation.getConfusionMatrix().setLabelOrder(lblOrder);
 
         // Uses String.format to respect JVM locale
-        String expected = "<table>\n" +
-                "<tr>\n" +
-                "<th>Class</th><th>n</th> <th>%</th> <th>tp</th> <th>fn</th> <th>fp</th> <th>Recall</th> <th>Precision</th> <th>F1</th>\n" +
-                "</tr>\n" +
-                String.format("<tr><td><code>a</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">     %1.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
-                    1,7.7,1,0,0,1.0,1.0,1.0) +
-                String.format("<tr><td><code>b</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">    %1.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
-                    2,15.4,1,1,1,0.5,0.5,0.5) +
-                String.format("<tr><td><code>c</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">     %1.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
-                    1,7.7,0,1,1,0.0,0.0,0.0) +
-                String.format("<tr><td><code>d</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">     %1.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
-                    1,7.7,1,0,0,1.0,1.0,1.0) +
-                "<tr><td>Total</td><td style=\"text-align:right\">          13</td><td style=\"text-align:right\"></td><td style=\"text-align:right\">           3</td><td style=\"text-align:right\">           2</td><td style=\"text-align:right\">           2</td>\n" +
-                "<td colspan=\"4\"></td></tr>\n" +
-                String.format("<tr><td>Accuracy</td><td style=\"text-align:right\" colspan=\"6\">   %1.3f</td>\n",0.6) +
-                "<td colspan=\"4\"></td></tr>\n" +
-                String.format("<tr><td>Micro Average</td><td style=\"text-align:right\" colspan=\"6\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n",
-                        0.6,0.6,0.6) +
-                "</tr></table>";
+       String expected = "<table>\n" +
+        "<tr>\n" +
+        "<th>Class</th><th>n</th> <th>%</th> <th>tp</th> <th>fn</th> <th>fp</th> <th>Recall</th> <th>Precision</th> <th>F1</th>\n" +
+        "</tr>\n" +
+        String.format("<tr><td><code>a</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%8.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
+                1,20.0,1,0,0,1.0,1.0,1.0) +
+        String.format("<tr><td><code>b</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%8.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
+                2,40.0,1,1,1,0.5,0.5,0.5) +
+        String.format("<tr><td><code>c</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%8.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
+                1,20.0,0,1,1,0.0,0.0,0.0) +
+        String.format("<tr><td><code>d</code></td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%8.1f%%</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">%d</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n</tr>",
+                1,20.0,1,0,0,1.0,1.0,1.0) +
+        "<tr><td>Total</td><td style=\"text-align:right\">           5</td><td style=\"text-align:right\"></td><td style=\"text-align:right\">           3</td><td style=\"text-align:right\">           2</td><td style=\"text-align:right\">           2</td>\n" +
+        "<td colspan=\"4\"></td></tr>\n" +
+        String.format("<tr><td>Accuracy</td><td style=\"text-align:right\" colspan=\"6\">   %1.3f</td>\n",0.6) +
+        "<td colspan=\"4\"></td></tr>\n" +
+        String.format("<tr><td>Micro Average</td><td style=\"text-align:right\" colspan=\"6\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td><td style=\"text-align:right\">   %1.3f</td>\n",
+                0.6,0.6,0.6) +
+        "</tr></table>";
+
         String actual = evaluation.toHTML();
         actual = actual.replaceAll("\\r+", "");
         assertEquals(expected, actual);
-    }
+}
 
     @Test
     public void testCustom() {
